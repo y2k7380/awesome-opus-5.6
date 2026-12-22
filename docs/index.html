@@ -72,6 +72,11 @@
   }
   .step b { display: block; font-weight: 500; }
   .step p { margin: 4px 0 12px; color: var(--muted); font-size: 14.5px; }
+  .caps { margin: 6px 0 8px; }
+  .caps h2 { margin-top: 10px; }
+  .caps dl { margin: 0; }
+  .caps dt { font-weight: 500; margin-top: 14px; }
+  .caps dd { margin: 2px 0 0; color: var(--muted); }
   .lede { margin: 0 0 8px; max-width: 40em; }
   .note { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
   .how a, footer a { color: inherit; }
@@ -174,12 +179,37 @@
   <span class="en" hidden>Prompts are in English. Their lab apps and graders are mostly private, so the result will not match the film.</span>
 </p>
 <p class="note jump">
+  <a href="#what"><span class="ko">기능</span><span class="en" hidden>What it does</span></a>
   <a href="#hands"><span class="ko">손</span><span class="en" hidden>Hand</span></a>
   <a href="#code"><span class="ko">코드</span><span class="en" hidden>Code</span></a>
   <a href="#numbers"><span class="ko">숫자</span><span class="en" hidden>Numbers</span></a>
   <a href="#open"><span class="ko">바로 열기</span><span class="en" hidden>Open</span></a>
   <a href="https://github.com/y2k7380/awesome-opus-5.6" target="_blank" rel="noopener noreferrer">GitHub</a>
 </p>
+
+<div class="caps" id="what">
+  <h2>
+    <span class="ko">이 모델이 하는 일</span>
+    <span class="en" hidden>What this model does</span>
+  </h2>
+  <dl>
+    <dt><span class="ko">글과 그림을 읽고, 글로 답한다</span><span class="en" hidden>Reads text and images. Answers in text</span></dt>
+    <dd><span class="ko">모델 ID는 <code>claude-opus-5-6</code>. 영상, 음성, 그림 파일은 직접 만들지 않습니다. 보이는 3D와 영상은 코드입니다. 컨텍스트 100만 토큰, 한 번 출력은 최대 12.8만. 가격은 Opus 5.5와 같이 100만 토큰당 입력 $4, 출력 $20.</span><span class="en" hidden>Model ID <code>claude-opus-5-6</code>. It does not emit video, audio, or image files. The 3D and films you see are code. 1M context, 128K max output. Same price as Opus 5.5: $4 / $20 per million tokens.</span></dd>
+    <dt><span class="ko">긴 코딩을 끝까지 하고, 중간에 조건을 바꿔도 다시 맞춘다</span><span class="en" hidden>Finishes long coding jobs, and retunes when the spec changes</span></dt>
+    <dd><span class="ko">시키지 않은 방법을 스스로 고르기도 합니다. 체스 엔진은 작은 신경망을 학습해 5.5가 만든 엔진에 100국 중 98승. 검사는 기본으로 더 해서, 같은 일이 더 오래 걸릴 수 있습니다.</span><span class="en" hidden>It sometimes picks a method you did not name. The chess engine trained a small net and won 98 of 100 against engines Opus 5.5 built. It checks more by default, so the same job can take longer.</span></dd>
+    <dt><span class="ko">도면, 스크린샷, 공간을 읽는다</span><span class="en" hidden>Reads drawings, screenshots, and space</span></dt>
+    <dd><span class="ko">건물 도면 12장에서 수량 31개를 다섯 번 모두 맞혔습니다. CAD 벤치마크 BenchCAD는 65%에서 91%로 올랐습니다. 3D Builds(Pro / Max / Ultra 베타)로 부품을 만들고 STL, 3MF, STEP로 보냅니다.</span><span class="en" hidden>On 12 building drawings it got 31 quantities right, five times out of five. BenchCAD moved from 65% to 91%. 3D Builds, a Pro / Max / Ultra beta, makes a part and exports STL, 3MF, or STEP.</span></dd>
+    <dt><span class="ko">마우스와 키보드로 화면의 앱을 쓴다</span><span class="en" hidden>Uses the apps on your screen with the mouse and keyboard</span></dt>
+    <dd><span class="ko">그림 없는 직소 144피스를 다섯 번 모두 맞췄습니다. 5.5는 한 번도 못 끝냈습니다. Mac은 Claude Code의 computer use, Windows는 Desktop 앱만 됩니다.</span><span class="en" hidden>A 144-piece jigsaw with no picture, solved five times out of five. Opus 5.5 finished none. Computer use is in Claude Code on a Mac, and only in the Desktop app on Windows.</span></dd>
+    <dt><span class="ko">문서가 서로 다르면 숫자를 지어내지 않는다</span><span class="en" hidden>Does not invent a number when documents disagree</span></dt>
+    <dd><span class="ko">빈칸과 모순을 표시하고, 다른 해석이면 합계가 어떻게 달라지는지 말합니다. 540쪽 감사에서 심어 둔 오류의 94%를 찾았다고 발표했습니다.</span><span class="en" hidden>It flags gaps and contradictions, and says how the other reading would change the total. Anthropic said it found 94% of planted errors in a 540-page audit.</span></dd>
+    <dt><span class="ko">생각의 깊이는 effort로만 조절한다</span><span class="en" hidden>Depth is effort. Thinking stays on</span></dt>
+    <dd><span class="ko">생각은 항상 켜져 있습니다. API에서 끄거나 토큰 예산을 박으면 에러입니다. 단계는 low, medium, high, xhigh, max. 기본은 medium. Claude Code에서는 5.5에 저장해 둔 단계가 넘어오지 않습니다.</span><span class="en" hidden>Thinking is always on. The API errors if you disable it or set a token budget. Levels are low, medium, high, xhigh, max. Default is medium. In Claude Code, a level saved for 5.5 does not carry over.</span></dd>
+    <dt><span class="ko">막히는 요청이 있다</span><span class="en" hidden>Some requests are refused</span></dt>
+    <dd><span class="ko">생물 무기, 공격적 사이버, 암호와 그 인접 수학, LLM 사전학습은 거절되거나 이전 모델로 넘어갑니다. 앱에서는 거절이 Opus 5.5로 떨어지기도 합니다. 일반 코딩과 ML 설명은 그 대상이 아닙니다.</span><span class="en" hidden>Biology weapons, offensive cyber, cryptography and adjacent math, and LLM pretraining are refused or sent to an earlier model. In the apps, a refusal can fall back to Opus 5.5. Ordinary coding and explaining ML are not in that set.</span></dd>
+  </dl>
+  <p class="note"><span class="ko">수치는 <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">발표</a>와 <a href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/" target="_blank" rel="noopener noreferrer">플레이북</a>, <a href="https://platform.claude.com/docs/en/models/opus-5-6/overview.md" target="_blank" rel="noopener noreferrer">모델 개요</a> 기준입니다. 2026-12-22.</span><span class="en" hidden>Figures are from the <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">announcement</a>, the <a href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/" target="_blank" rel="noopener noreferrer">playbook</a>, and the <a href="https://platform.claude.com/docs/en/models/opus-5-6/overview.md" target="_blank" rel="noopener noreferrer">model overview</a>. 22 Dec 2026.</span></p>
+</div>
 
 <div class="setup">
   <h2>
