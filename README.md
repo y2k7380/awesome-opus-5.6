@@ -8,9 +8,7 @@
 
 놀라운 것만 고른 목록. 제목을 누르면 원문이 새 탭에서 열립니다.
 
-https://htmlpreview.github.io/?https://github.com/y2k7380/awesome-opus-5.6/blob/main/docs/index.html
-
-아까 준 주소는 페이지가 아니라 소스 텍스트라 브라우저에서 안 열렸습니다. GitHub Pages는 이 계정의 권한으로 켤 수 없습니다.
+https://y2k7380.github.io/awesome-opus-5.6/
 
 2026년 12월 21일 Anthropic이 **Claude Opus 5.6**을 공개한 뒤 24시간 동안, 공식 발표·플레이북·고객사 글·기술 매체·X 영상 게시를 대조해 모은 활용 목록입니다.
 
