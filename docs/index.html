@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Awesome Opus 5.6 — demos, computer use, prompts you can paste</title>
-<meta name="description" content="Claude Opus 5.6 demos worth trying: computer use, 3D from code, chess, drawings. Each one says where it ran and what to paste. Launch day, 21 Dec 2026.">
+<meta name="description" content="Claude Opus 5.6이 실제로 만든 일만 모았습니다. 원본을 열고, 같은 종류의 일을 시키는 문장을 붙여 넣습니다.">
 <link rel="canonical" href="https://y2k7380.github.io/awesome-opus-5.6/">
 <meta property="og:title" content="Awesome Opus 5.6">
 <meta property="og:description" content="Demos you can try today. Computer use, 3D from code, and the prompt to paste.">
@@ -52,8 +52,26 @@
     font-size: clamp(36px, 6vw, 52px);
     letter-spacing: -0.03em;
     line-height: 1.02;
-    margin: 28px 0 12px;
+    margin: 8px 0 12px;
   }
+  .kicker {
+    margin: 26px 0 0;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rust);
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px 28px;
+    margin: 18px 0 4px;
+  }
+  @media (min-width: 720px) {
+    .steps { grid-template-columns: 1fr 1fr 1fr; }
+  }
+  .step b { display: block; font-weight: 500; }
+  .step p { margin: 4px 0 12px; color: var(--muted); font-size: 14.5px; }
   .lede { margin: 0 0 8px; max-width: 40em; }
   .note { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
   .how a, footer a { color: inherit; }
@@ -122,13 +140,38 @@
   </div>
 </header>
 
+<p class="kicker">Awesome Opus 5.6</p>
 <h1>
-  <span class="ko">직접 해보는 목록.</span>
-  <span class="en" hidden>Try the ones that were actually wild.</span>
+  <span class="ko">Claude가 해낸 일.<br>오늘 시키는 법.</span>
+  <span class="en" hidden>What Claude did.<br>How to ask for it today.</span>
 </h1>
 <p class="lede">
-  <span class="ko">같은 문장을 넣어도 공식 영상이 그대로 나오지는 않는다. 그 실험은 채점기, 비공개 앱, 며칠이 붙어 있다. 아래는 그 결과가 어디서 나왔는지, 그리고 오늘 같은 종류의 일을 시작하려면 무엇을 켜고 무엇을 붙이는지다. 문장은 영어다. Claude에 그대로 넣으면 된다.</span>
-  <span class="en" hidden>The same words will not recreate the official film. Those runs had graders, private apps, and days of feedback. Below is where each result came from, what to turn on, and what to paste to start the same kind of job today. Prompts are in English.</span>
+  <span class="ko">2026년 12월 21일에 나온 Claude Opus 5.6이 실제로 만든 것만 모은 페이지입니다. 영상을 쌓아 둔 보관소가 아닙니다. 한 줄을 골라, 원본을 보고, 문장을 Claude에 붙이면 같은 종류의 일이 시작됩니다.</span>
+  <span class="en" hidden>A page of things Claude Opus 5.6 actually made after it launched on 21 December 2026. Not a video archive. Pick a line, watch the original, paste the prompt, and the same kind of job starts.</span>
+</p>
+<div class="steps">
+  <div class="step">
+    <b class="ko">1. 고른다</b>
+    <b class="en" hidden>1. Pick</b>
+    <p class="ko">로봇 팔, 3D, 체스, 도면. 출시 다음 날까지 확인된 결과만 있습니다.</p>
+    <p class="en" hidden>A robot arm, 3D, chess, drawings. Only results checked by the day after launch.</p>
+  </div>
+  <div class="step">
+    <b class="ko">2. 원본을 연다</b>
+    <b class="en" hidden>2. Open it</b>
+    <p class="ko">오른쪽 ‘영상’은 그 결과입니다. 새 탭에서 열리고, 이 사이트에는 영상을 저장하지 않습니다.</p>
+    <p class="en" hidden>The link on the right is the result. It opens in a new tab. The video is not stored here.</p>
+  </div>
+  <div class="step">
+    <b class="ko">3. 문장을 붙인다</b>
+    <b class="en" hidden>3. Paste</b>
+    <p class="ko">펼치면 어느 화면에서 무엇을 켜는지, Claude에 넣을 문장이 있습니다. copy.</p>
+    <p class="en" hidden>Open a row for the screen to use, the switch to turn on, and the words to paste. Then copy.</p>
+  </div>
+</div>
+<p class="note">
+  <span class="ko">문장은 영어입니다. 공식 실험실의 앱과 채점기는 공개되지 않은 것이 많아서, 붙여 넣은 결과가 영상과 똑같지는 않습니다.</span>
+  <span class="en" hidden>Prompts are in English. Their lab apps and graders are mostly private, so the result will not match the film.</span>
 </p>
 <p class="note jump">
   <a href="#hands"><span class="ko">손</span><span class="en" hidden>Hand</span></a>
