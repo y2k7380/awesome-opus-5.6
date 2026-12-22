@@ -13,6 +13,7 @@
     --ink: #1c1915;
     --muted: #5e584e;
     --line: #d8d0c2;
+    --paper: #e7e1d6;
     --rust: #8d3b2a;
   }
   * { box-sizing: border-box; }
@@ -24,7 +25,7 @@
     font-size: 16.5px;
     line-height: 1.5;
   }
-  .wrap { max-width: 740px; margin: 0 auto; padding: 36px 20px 96px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 36px 20px 96px; }
   header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
   .switch { display: flex; gap: 8px; font-size: 13px; }
   .switch button {
@@ -40,31 +41,61 @@
     line-height: 1.02;
     margin: 28px 0 12px;
   }
-  .lede { margin: 0 0 8px; max-width: 38em; }
-  .note { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
-  .note a { color: inherit; }
+  .lede { margin: 0 0 8px; max-width: 40em; }
+  .note { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+  .note a, .how a, footer a { color: inherit; }
   h2 {
     font-family: Newsreader, Georgia, serif;
     font-weight: 560;
     font-size: 22px;
-    margin: 36px 0 0;
+    margin: 34px 0 0;
   }
-  a.item {
+  .setup {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0 6px;
+    margin-top: 22px;
+  }
+  .setup ol { margin: 8px 0 12px; padding-left: 1.2em; }
+  .setup li { margin: 0 0 6px; }
+  article.item { padding: 16px 0 8px; border-bottom: 1px solid var(--line); }
+  .top {
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 8px 16px;
-    padding: 15px 0 16px;
-    border-bottom: 1px solid var(--line);
     color: inherit;
     text-decoration: none;
   }
-  a.item:hover .t { color: var(--rust); }
-  a.item:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
+  .top:hover .t { color: var(--rust); }
   .t { display: block; font-weight: 500; }
   .d { display: block; color: var(--muted); font-size: 14.5px; margin-top: 2px; }
   .go { color: var(--rust); font-size: 13px; white-space: nowrap; padding-top: 2px; }
+  .how { font-size: 14.5px; margin: 8px 0 0; }
+  .how b { font-weight: 500; }
+  details { margin: 8px 0 12px; }
+  summary { cursor: pointer; color: var(--rust); font-size: 14px; }
+  pre {
+    white-space: pre-wrap;
+    background: var(--paper);
+    margin: 8px 0 0;
+    padding: 12px 14px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .bar { display: flex; justify-content: flex-end; margin-top: 6px; }
+  button.copy {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    font-size: 12.5px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  button.copy:hover { color: var(--ink); }
   footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
-  footer a { color: inherit; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -76,91 +107,450 @@
   </div>
 </header>
 
-<div class="lang ko">
-  <h1>놀라운 것만.</h1>
-  <p class="lede">Opus 5.6이 나온 뒤, 같은 프롬프트의 5.5를 이겼거나 직접 열어볼 수 있는 결과만 골랐습니다. 제목을 누르면 원문이 새 탭에서 열립니다. 영상과 코드는 이 저장소에 없습니다.</p>
-  <p class="note">조사 2026-12-22. 긴 목록과 따라 하는 문장은 <a href="https://github.com/y2k7380/awesome-opus-5.6" target="_blank" rel="noopener noreferrer">GitHub 저장소</a>에 있습니다.</p>
+<h1>
+  <span class="ko">직접 해보는 목록.</span>
+  <span class="en" hidden>Try the ones that were actually wild.</span>
+</h1>
+<p class="lede">
+  <span class="ko">같은 문장을 넣어도 공식 영상이 그대로 나오지는 않는다. 그 실험은 채점기, 비공개 앱, 며칠이 붙어 있다. 아래는 그 결과가 어디서 나왔는지, 그리고 오늘 같은 종류의 일을 시작하려면 무엇을 켜고 무엇을 붙이는지다. 문장은 영어다. Claude에 그대로 넣으면 된다.</span>
+  <span class="en" hidden>The same words will not recreate the official film. Those runs had graders, private apps, and days of feedback. Below is where each result came from, what to turn on, and what to paste to start the same kind of job today. Prompts are in English.</span>
+</p>
+<p class="note">
+  <span class="ko">조사 2026-12-22. 원문은 새 탭. 더 긴 절차는 <a href="https://github.com/y2k7380/awesome-opus-5.6/blob/main/PLAYBOOK.md" target="_blank" rel="noopener noreferrer">PLAYBOOK.md</a>.</span>
+  <span class="en" hidden>Surveyed 22 Dec 2026. Originals open in a new tab. Longer steps: <a href="https://github.com/y2k7380/awesome-opus-5.6/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener noreferrer">PLAYBOOK.en.md</a>.</span>
+</p>
 
-  <h2>손이 한 일</h2>
-  <a class="item" href="https://x.com/claudeai/status/2135145197570859121" target="_blank" rel="noopener noreferrer"><span><span class="t">로봇 팔로 점 잇기, 30국 중 24승</span><span class="d">Adom Industries 연구실 화이트보드. 컴퓨터 사용으로 Opus 5.5와 대국.</span></span><span class="go">열기 ↗</span></a>
-  <a class="item" href="https://x.com/claudeai/status/2135145201278599414" target="_blank" rel="noopener noreferrer"><span><span class="t">금문교, 새벽에서 밤까지</span><span class="d">Blender. 마우스와 키보드만. 5.5와 나란히 찍은 공식 비교.</span></span><span class="go">열기 ↗</span></a>
-  <a class="item" href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/" target="_blank" rel="noopener noreferrer"><span><span class="t">그림 없는 직소 144피스, 5번 모두 완성</span><span class="d">13–17분, 최대 900동작. Opus 5.5는 5번 모두 실패. 300피스 지구 퍼즐은 300 대 28.</span></span><span class="go">열기 ↗</span></a>
-  <a class="item" href="https://x.com/claudeai/status/2135145204839497902" target="_blank" rel="noopener noreferrer"><span><span class="t">실물 기판을 21곳에서 측정</span><span class="d">이상해 보이는 값을 다시 재고, 모터를 세 속도에 맞춘다. 같은 연구실.</span></span><span class="go">열기 ↗</span></a>
-
-  <h2>코드가 장면이 된 일</h2>
-  <a class="item" href="https://x.com/claudeai/status/2135145199773073510" target="_blank" rel="noopener noreferrer"><span><span class="t">숲속 트리케라톱스, 약 32시간</span><span class="d">외부 스캔 없이 3D 소프트웨어. 같은 문장을 5.5에도 줌. 플레이북에 차이가 적혀 있다.</span></span><span class="go">열기 ↗</span></a>
-  <a class="item" href="https://x.com/claudeai/status/2135145195868155910" target="_blank" rel="noopener noreferrer"><span><span class="t">글자 26개가 방을 건너 경주</span><span class="d">물리 시뮬레이션. Tyler Nishida. 공식 계정이 올린 출시 스레드의 첫 영상.</span></span><span class="go">열기 ↗</span></a>
-  <a class="item" href="https://x.com/claudeai/status/2135145210166251836" target="_blank" rel="noopener noreferrer"><span><span class="t">부품이 맞물리는 기계식 시계</span><span class="d">3D로 조립을 보여 줌. 공식 영상.</span></span><span class="go">열기 ↗</span></a>
-  <a class="item" href="https://x.com/unitygames/status/2135103153339056189" target="_blank" rel="noopener noreferrer"><span><span class="t">유니티 몬트리올 사무실, 벽돌까지</span><span class="d">실시간 데모. 내부가 외피와 맞다. Principal AI Engineer Maxime Plantady.</span></span><span class="go">열기 ↗</span></a>
-  <a class="item" href="https://static.simonwillison.net/static/2026/sfo-stands-up-opus-5.6/index.html" target="_blank" rel="noopener noreferrer"><span><span class="t">SFO 터미널이 일어나 메카가 된다</span><span class="d">Simon Willison. 코드로 만든 페이지라 브라우저에서 바로 재생된다.</span></span><span class="go">재생 ↗</span></a>
-  <a class="item" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer"><span><span class="t">세쿼이아 숲에서 바늘의 원자까지</span><span class="d">한 번의 줌, 스케일 바. 비디오 모델이 아니라 코드. 발표문의 설명.</span></span><span class="go">열기 ↗</span></a>
-
-  <h2>숫자가 말한 일</h2>
-  <a class="item" href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/" target="_blank" rel="noopener noreferrer"><span><span class="t">체스 엔진이 신경망을 스스로 학습</span><span class="d">규칙 문서와 1시간. 시키지 않은 방법. 5.5가 만든 엔진에 100국 중 98승.</span></span><span class="go">열기 ↗</span></a>
-  <a class="item" href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/" target="_blank" rel="noopener noreferrer"><span><span class="t">컨테이너 360개 대 89개</span><span class="d">같은 항구 시뮬레이터. 트럭이 다른 트럭의 다음 위치를 보고 길을 고름. 프롬프트에는 없었다.</span></span><span class="go">열기 ↗</span></a>
-  <a class="item" href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/" target="_blank" rel="noopener noreferrer"><span><span class="t">도면 12장에서 수량 31개, 5/5</span><span class="d">창과 문 포함. 5.5는 코니스 길이를 25피트가 아닌 15피트로 읽음.</span></span><span class="go">열기 ↗</span></a>
-  <a class="item" href="https://x.com/claudeai/status/2135145209017118991" target="_blank" rel="noopener noreferrer"><span><span class="t">기판이 모터다. 구멍을 키워도 통과</span><span class="d">케이스가 바뀐 뒤 다시 설계. max에서 70개 검사, 피드백 한 번 더 주고 4/5. 5.5는 0/5.</span></span><span class="go">열기 ↗</span></a>
-  <a class="item" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer"><span><span class="t">브라우저 안의 컴퓨터, 10분 안에 3/5</span><span class="d">5.5는 다섯 번 다 시간이 부족하다고 했다. 12시간을 주면 부팅 35초 대 약 2분.</span></span><span class="go">열기 ↗</span></a>
-  <a class="item" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer"><span><span class="t">BenchCAD 65%에서 91%, 로봇 시뮬 39%에서 82%</span><span class="d">도면으로 부품을 다시 만드는 시험과 양팔 조작. 5.5 대비. 발표 표.</span></span><span class="go">열기 ↗</span></a>
-
-  <h2>브라우저에서 바로</h2>
-  <a class="item" href="https://santa-midnight-route.vercel.app/" target="_blank" rel="noopener noreferrer"><span><span class="t">산타의 밤 항로</span><span class="d">위성, 비행, 도시 상식이 있는 3D. Claire Vo가 출시일에 공개.</span></span><span class="go">열기 ↗</span></a>
-  <a class="item" href="https://typed.page/" target="_blank" rel="noopener noreferrer"><span><span class="t">3D 타자기로 편지를 보내는 앱</span><span class="d">typed.page. 같은 리뷰에 함께 올라온 공개 주소.</span></span><span class="go">열기 ↗</span></a>
-  <a class="item" href="https://x.com/claudeai/status/2135145202864337094" target="_blank" rel="noopener noreferrer"><span><span class="t">정원 스케치가 물주기 앱이 된다</span><span class="d">화이트보드도 Claude가 그렸다. 공식 영상. 앱 주소는 공개되지 않았다.</span></span><span class="go">열기 ↗</span></a>
-  <a class="item" href="https://www.lennysnewsletter.com/p/opus-56-sonnet-great-code-bad-ideas" target="_blank" rel="noopener noreferrer"><span><span class="t">12시간을 혼자 돈 뒤의 단서</span><span class="d">Devin 비슷한 것을 한 번에, 실행당 $0.14. 작성자는 취향이 나쁘다고 적었다. 결과만 믿지 말 것.</span></span><span class="go">열기 ↗</span></a>
-
-  <footer>빠뜨린 기준: 모델 이름이 확정되기 전의 클립, 라이선스 없는 저장소, 자기 제품을 끼운 광고 영상. 재현 절차는 저장소의 PLAYBOOK.</footer>
+<div class="setup">
+  <h2>
+    <span class="ko">시작 전 네 가지</span>
+    <span class="en" hidden>Four things before you paste</span>
+  </h2>
+  <ol>
+    <li>
+      <span class="ko"><a href="https://claude.ai" target="_blank" rel="noopener noreferrer">claude.ai</a> 또는 Claude Desktop에서 모델을 Opus 5.6으로. 무료 기본값은 Sonnet 5.6이다.</span>
+      <span class="en" hidden>On <a href="https://claude.ai" target="_blank" rel="noopener noreferrer">claude.ai</a> or Claude Desktop, select Opus 5.6. The free plan defaults to Sonnet 5.6.</span>
+    </li>
+    <li>
+      <span class="ko">Settings → Capabilities에서 파일 만들기(Create and edit files, 예전 이름 Cloud code execution and file creation)를 켠다. 아티팩트와 3D Builds가 이거 없이 안 된다.</span>
+      <span class="en" hidden>Settings → Capabilities: turn on file creation (Create and edit files, formerly Cloud code execution and file creation). Artifacts and 3D Builds need it.</span>
+    </li>
+    <li>
+      <span class="ko">마우스로 시키는 일은 Computer use. Mac의 Claude Code는 <code>/mcp</code> → <code>computer-use</code> → Enable, 그다음 손쉬운 사용과 화면 기록. Windows는 Desktop만 된다. CLI에는 없다. 앱을 먼저 열어 둔다.</span>
+      <span class="en" hidden>Mouse tasks need computer use. On a Mac, in Claude Code: <code>/mcp</code> → <code>computer-use</code> → Enable, then Accessibility and Screen Recording. On Windows it exists only in the Desktop app, not the CLI. Open the app first.</span>
+    </li>
+    <li>
+      <span class="ko">점수 있는 코딩은 Claude Code 2.1.354 이상. <code>/model</code>에서 Opus 5.6. <code>/effort</code>를 비우면 medium. 5.5에 저장해 둔 effort는 넘어오지 않는다. thinking은 끌 수 없다.</span>
+      <span class="en" hidden>Scored coding is Claude Code 2.1.354 or later. <code>/model</code> → Opus 5.6. Empty <code>/effort</code> means medium. An effort level saved for 5.5 does not carry over. Thinking cannot be turned off.</span>
+    </li>
+  </ol>
 </div>
 
-<div class="lang en" hidden>
-  <h1>Only the ones that are actually wild.</h1>
-  <p class="lede">Kept if Opus 5.6 beat Opus 5.5 on the same prompt, or if you can open the result. The title opens the original in a new tab. Nothing here is a rehosted video.</p>
-  <p class="note">Surveyed 22 Dec 2026. The long list and the how-to are in the <a href="https://github.com/y2k7380/awesome-opus-5.6" target="_blank" rel="noopener noreferrer">GitHub repo</a>.</p>
+<h2>
+  <span class="ko">손으로</span>
+  <span class="en" hidden>By hand</span>
+</h2>
 
-  <h2>Done by hand</h2>
-  <a class="item" href="https://x.com/claudeai/status/2135145197570859121" target="_blank" rel="noopener noreferrer"><span><span class="t">A robot arm plays dots and boxes, 24 of 30</span><span class="d">Whiteboard at Adom Industries. Computer use, against Opus 5.5.</span></span><span class="go">Open ↗</span></a>
-  <a class="item" href="https://x.com/claudeai/status/2135145201278599414" target="_blank" rel="noopener noreferrer"><span><span class="t">Golden Gate, dawn to night</span><span class="d">Blender, mouse and keyboard only. Official side-by-side with 5.5.</span></span><span class="go">Open ↗</span></a>
-  <a class="item" href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/" target="_blank" rel="noopener noreferrer"><span><span class="t">A 144-piece jigsaw with no picture, solved 5 of 5</span><span class="d">13–17 minutes. Opus 5.5 finished none. On a 300-piece Earth puzzle, 300 placed against 28.</span></span><span class="go">Open ↗</span></a>
-  <a class="item" href="https://x.com/claudeai/status/2135145204839497902" target="_blank" rel="noopener noreferrer"><span><span class="t">It probes a real circuit board in 21 places</span><span class="d">Rechecks one reading that looks off, then tunes the motor to three speeds.</span></span><span class="go">Open ↗</span></a>
+<article class="item">
+  <a class="top" href="https://x.com/claudeai/status/2135145197570859121" target="_blank" rel="noopener noreferrer">
+    <span>
+      <span class="t"><span class="ko">로봇 팔로 점 잇기, 30국 중 24승</span><span class="en" hidden>A robot arm plays dots and boxes, 24 of 30</span></span>
+      <span class="d"><span class="ko">Adom Industries 화이트보드. 컴퓨터 사용으로 5.5와 대국.</span><span class="en" hidden>Whiteboard at Adom Industries. Computer use, against Opus 5.5.</span></span>
+    </span>
+    <span class="go"><span class="ko">영상 ↗</span><span class="en" hidden>Clip ↗</span></span>
+  </a>
+  <p class="how"><b><span class="ko">해볼 수 있나.</span><span class="en" hidden>Can you rerun it.</span></b> <span class="ko">그 팔은 없다. 화면의 그림판에서 같은 규칙만 된다. Computer use를 켜고 그림판을 연 뒤 붙인다.</span><span class="en" hidden>Not the arm. The same rules on a paint app, yes. Turn on computer use, open the app, paste.</span></p>
+  <details open>
+    <summary><span class="ko">오늘 붙이는 문장</span><span class="en" hidden>Paste today</span></summary>
+    <pre>The paint app is already open. Use only the mouse. Do not write a script.
+Play dots and boxes against me on a 5 by 5 grid of dots.
+Draw a line for your move, then stop and look at the screen before the next line.
+Say whose boxes you just closed. Stop after 12 of your moves and show me the board.</pre>
+    <div class="bar"><button type="button" class="copy">copy</button></div>
+  </details>
+</article>
 
-  <h2>Code that became a scene</h2>
-  <a class="item" href="https://x.com/claudeai/status/2135145199773073510" target="_blank" rel="noopener noreferrer"><span><span class="t">A triceratops in a forest, about 32 hours</span><span class="d">No scans. Same prompt given to 5.5. The playbook describes the difference.</span></span><span class="go">Open ↗</span></a>
-  <a class="item" href="https://x.com/claudeai/status/2135145195868155910" target="_blank" rel="noopener noreferrer"><span><span class="t">26 letters cross a room, then race</span><span class="d">A physics simulation by Tyler Nishida. First clip in the official launch thread.</span></span><span class="go">Open ↗</span></a>
-  <a class="item" href="https://x.com/claudeai/status/2135145210166251836" target="_blank" rel="noopener noreferrer"><span><span class="t">A mechanical watch, parts in mesh</span><span class="d">Built in 3D to show how it goes together. Official clip.</span></span><span class="go">Open ↗</span></a>
-  <a class="item" href="https://x.com/unitygames/status/2135103153339056189" target="_blank" rel="noopener noreferrer"><span><span class="t">Unity’s Montreal office, nearly to the brick</span><span class="d">Real-time demo. Interiors match exteriors. Maxime Plantady.</span></span><span class="go">Open ↗</span></a>
-  <a class="item" href="https://static.simonwillison.net/static/2026/sfo-stands-up-opus-5.6/index.html" target="_blank" rel="noopener noreferrer"><span><span class="t">SFO’s terminals stand up and become a mech</span><span class="d">Simon Willison. It is code, so the page plays in the browser.</span></span><span class="go">Play ↗</span></a>
-  <a class="item" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer"><span><span class="t">From a redwood forest down to the atoms</span><span class="d">One zoom, with a scale bar. Written as code, not a video model. Described in the announcement.</span></span><span class="go">Open ↗</span></a>
+<article class="item">
+  <a class="top" href="https://x.com/claudeai/status/2135145201278599414" target="_blank" rel="noopener noreferrer">
+    <span>
+      <span class="t"><span class="ko">금문교, 새벽에서 밤까지</span><span class="en" hidden>Golden Gate, dawn to night</span></span>
+      <span class="d"><span class="ko">Blender. 마우스와 키보드만. 공식 비교.</span><span class="en" hidden>Blender. Mouse and keyboard only. Official side-by-side.</span></span>
+    </span>
+    <span class="go"><span class="ko">영상 ↗</span><span class="en" hidden>Clip ↗</span></span>
+  </a>
+  <p class="how"><b><span class="ko">환경.</span><span class="en" hidden>Setup.</span></b> <span class="ko">Blender를 먼저 연다. Computer use. 파이썬으로 파일을 내보내지 말라고 적는다. 공식 런은 길다. 아래는 두 번만 고치고 멈추게 자른 것이다.</span><span class="en" hidden>Open Blender first. Computer use. Tell it not to export a Python file. The official run is long. This one stops after two fixes.</span></p>
+  <details>
+    <summary><span class="ko">오늘 붙이는 문장</span><span class="en" hidden>Paste today</span></summary>
+    <pre>Blender is open. Use the computer, not a Python export, unless you are already inside Blender's scripting tab and can run it there.
+Build a bridge over water. Move the camera from day to night.
+Scale: 1 unit = 1 metre. Name every object.
+Render a small preview, look at it, list what is floating or clipped, fix that, render again.
+Stop after two fix rounds.</pre>
+    <div class="bar"><button type="button" class="copy">copy</button></div>
+  </details>
+</article>
 
-  <h2>The number is the demo</h2>
-  <a class="item" href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/" target="_blank" rel="noopener noreferrer"><span><span class="t">The chess engine trained a neural net nobody asked for</span><span class="d">A rules file and one hour. It beat the engines Opus 5.5 built, 98 games out of 100.</span></span><span class="go">Open ↗</span></a>
-  <a class="item" href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/" target="_blank" rel="noopener noreferrer"><span><span class="t">360 containers unloaded, against 89</span><span class="d">Same simulated port. Its trucks look at where the other trucks will be. That was not in the prompt.</span></span><span class="go">Open ↗</span></a>
-  <a class="item" href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/" target="_blank" rel="noopener noreferrer"><span><span class="t">31 quantities off 12 drawings, five times out of five</span><span class="d">Windows and doors included. Opus 5.5 read a 25-foot cornice as 15.</span></span><span class="go">Open ↗</span></a>
-  <a class="item" href="https://x.com/claudeai/status/2135145209017118991" target="_blank" rel="noopener noreferrer"><span><span class="t">A circuit board that is also the motor</span><span class="d">Redesigned after the hole grew. 70 checks, 4 of 5 after one shared feedback round. Opus 5.5: 0 of 5.</span></span><span class="go">Open ↗</span></a>
-  <a class="item" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer"><span><span class="t">A computer in a browser tab, 3 of 5 in ten minutes</span><span class="d">Opus 5.5 said ten minutes was not enough, all five times. Given 12 hours, boot in 35 seconds versus about two minutes.</span></span><span class="go">Open ↗</span></a>
-  <a class="item" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer"><span><span class="t">BenchCAD 65% to 91%. Robot sim 39% to 82%</span><span class="d">Rebuild parts from drawings, and two-armed manipulation. Versus Opus 5.5, from the announcement table.</span></span><span class="go">Open ↗</span></a>
+<article class="item">
+  <a class="top" href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/" target="_blank" rel="noopener noreferrer">
+    <span>
+      <span class="t"><span class="ko">그림 없는 직소 144피스, 5번 모두 완성</span><span class="en" hidden>144-piece jigsaw, no picture, solved 5 of 5</span></span>
+      <span class="d"><span class="ko">13–17분. 5.5는 한 번도 못 끝냈다. 300피스는 300 대 28.</span><span class="en" hidden>13–17 minutes. Opus 5.5 finished none. 300-piece Earth puzzle: 300 against 28.</span></span>
+    </span>
+    <span class="go"><span class="ko">플레이북 ↗</span><span class="en" hidden>Playbook ↗</span></span>
+  </a>
+  <p class="how"><b><span class="ko">환경.</span><span class="en" hidden>Setup.</span></b> <span class="ko">공식 퍼즐 앱은 공개돼 있지 않다. 15도와 900동작은 그 앱 기준이라 다른 퍼즐에 그대로 믿지 말 것. 전문은 플레이북에 있다. 화면의 퍼즐에는 이렇게.</span><span class="en" hidden>Their puzzle app is not public. The 15-degree snap and 900-action cap belong to that app. The full wording is in the playbook. For a puzzle already on your screen:</span></p>
+  <details>
+    <summary><span class="ko">오늘 붙이는 문장</span><span class="en" hidden>Paste today</span></summary>
+    <pre>The screen shows a jigsaw. There is no picture of the finished puzzle.
+Use only the mouse. Drag to move. Scroll to rotate.
+Start with the border, then the parts you recognise, then fill in.
+Look at the screen after each piece. Keep going until it is done or you hit 80 actions.</pre>
+    <div class="bar"><button type="button" class="copy">copy</button></div>
+  </details>
+</article>
 
-  <h2>Open it</h2>
-  <a class="item" href="https://santa-midnight-route.vercel.app/" target="_blank" rel="noopener noreferrer"><span><span class="t">Santa’s midnight route</span><span class="d">A 3D tracker with satellites, flights, and city trivia. Claire Vo, launch day.</span></span><span class="go">Open ↗</span></a>
-  <a class="item" href="https://typed.page/" target="_blank" rel="noopener noreferrer"><span><span class="t">A 3D typewriter that sends a letter</span><span class="d">typed.page. Linked from the same review.</span></span><span class="go">Open ↗</span></a>
-  <a class="item" href="https://x.com/claudeai/status/2135145202864337094" target="_blank" rel="noopener noreferrer"><span><span class="t">A garden sketch becomes a watering app</span><span class="d">Claude drew the whiteboard too. Official clip. No public app URL.</span></span><span class="go">Open ↗</span></a>
-  <a class="item" href="https://www.lennysnewsletter.com/p/opus-56-sonnet-great-code-bad-ideas" target="_blank" rel="noopener noreferrer"><span><span class="t">What a 12-hour unattended run actually did</span><span class="d">A Devin-style agent, one shot, $0.14 a run. The author says the taste is bad. Don’t trust the clip alone.</span></span><span class="go">Open ↗</span></a>
+<article class="item">
+  <a class="top" href="https://x.com/claudeai/status/2135145204839497902" target="_blank" rel="noopener noreferrer">
+    <span>
+      <span class="t"><span class="ko">실물 기판을 21곳에서 측정</span><span class="en" hidden>It probes a real board in 21 places</span></span>
+      <span class="d"><span class="ko">이상해 보이는 값을 다시 재고, 모터를 세 속도에 맞춘다.</span><span class="en" hidden>Rechecks one odd reading, then tunes the motor to three speeds.</span></span>
+    </span>
+    <span class="go"><span class="ko">영상 ↗</span><span class="en" hidden>Clip ↗</span></span>
+  </a>
+  <p class="how"><b><span class="ko">해볼 수 있나.</span><span class="en" hidden>Can you rerun it.</span></b> <span class="ko">연구실 벤치가 있어야 한다. 사진만 있으면 측정 지점을 고르는 것까지만 된다. 없는 전압을 지어내지 말라고 적는다.</span><span class="en" hidden>You need the bench. With only a photo it can pick test points, not tune the motor. Tell it not to invent voltages.</span></p>
+  <details>
+    <summary><span class="ko">사진만 있을 때</span><span class="en" hidden>Photo only</span></summary>
+    <pre>I attached a photo of one circuit board. Do not invent measurements.
+List 10 points I should probe, in the order you would probe them, and what a sensible reading would look like at each.
+If a point is ambiguous, say so instead of guessing the net.</pre>
+    <div class="bar"><button type="button" class="copy">copy</button></div>
+  </details>
+</article>
 
-  <footer>Left out: clips from before the model name was public, repos with no license, and ads that need the poster’s own product stack. Steps to try this yourself are in the repo’s PLAYBOOK.</footer>
-</div>
+<h2>
+  <span class="ko">코드가 장면이 된 것</span>
+  <span class="en" hidden>Code that became a scene</span>
+</h2>
+
+<article class="item">
+  <a class="top" href="https://x.com/claudeai/status/2135145195868155910" target="_blank" rel="noopener noreferrer">
+    <span>
+      <span class="t"><span class="ko">글자 26개가 방을 건너 경주</span><span class="en" hidden>26 letters cross a room, then race</span></span>
+      <span class="d"><span class="ko">물리 시뮬레이션. Tyler Nishida. 작성자 프롬프트는 없다.</span><span class="en" hidden>Physics sim by Tyler Nishida. He did not publish the prompt.</span></span>
+    </span>
+    <span class="go"><span class="ko">영상 ↗</span><span class="en" hidden>Clip ↗</span></span>
+  </a>
+  <p class="how"><b><span class="ko">환경.</span><span class="en" hidden>Setup.</span></b> <span class="ko">채팅. 파일 만들기 켬. 비디오 모델이 아니다. HTML 한 장.</span><span class="en" hidden>Chat, file creation on. Not a video model. One HTML file.</span></p>
+  <details open>
+    <summary><span class="ko">오늘 붙이는 문장</span><span class="en" hidden>Paste today</span></summary>
+    <pre>Make one HTML file I can open in a browser. No image, audio, or 3D asset files.
+You may load a physics library from a CDN. Everything else is code in that file.
+Scene: the 26 capital letters are solid bodies. They have to cross a room, then race.
+Add a start button. After it runs, list five things that intersect or fall through the floor and fix them in the same file.</pre>
+    <div class="bar"><button type="button" class="copy">copy</button></div>
+  </details>
+</article>
+
+<article class="item">
+  <a class="top" href="https://static.simonwillison.net/static/2026/sfo-stands-up-opus-5.6/index.html" target="_blank" rel="noopener noreferrer">
+    <span>
+      <span class="t"><span class="ko">SFO 터미널이 일어나 메카가 된다</span><span class="en" hidden>SFO's terminals stand up and become a mech</span></span>
+      <span class="d"><span class="ko">Simon Willison이 공개한 문장. 결과 페이지가 브라우저에서 재생된다.</span><span class="en" hidden>Simon Willison published the prompt. The result plays in the browser.</span></span>
+    </span>
+    <span class="go"><span class="ko">재생 ↗</span><span class="en" hidden>Play ↗</span></span>
+  </a>
+  <p class="how"><b><span class="ko">환경.</span><span class="en" hidden>Setup.</span></b> <span class="ko">채팅, 웹 검색 켬. 검색을 끄면 지도 이미지를 붙이고 research 문장을 지운다. 출처 <a href="https://x.com/simonw/status/2135105522978464079" target="_blank" rel="noopener noreferrer">게시</a>.</span><span class="en" hidden>Chat, with web search on. If search is off, attach a map and delete the research sentence. <a href="https://x.com/simonw/status/2135105522978464079" target="_blank" rel="noopener noreferrer">Post</a>.</span></p>
+  <details open>
+    <summary><span class="ko">작성자가 공개한 문장</span><span class="en" hidden>The author's prompt</span></summary>
+    <pre>Research detailed diagram maps of the layout of SFO airport, and then build me an animation where the airport terminal buildings all stand up together into a giant stomping mech robot and stomp around a bit, make sure the physics of the animation are credible.</pre>
+    <div class="bar"><button type="button" class="copy">copy</button></div>
+  </details>
+</article>
+
+<article class="item">
+  <a class="top" href="https://x.com/claudeai/status/2135145199773073510" target="_blank" rel="noopener noreferrer">
+    <span>
+      <span class="t"><span class="ko">숲속 트리케라톱스, 약 32시간</span><span class="en" hidden>A triceratops in a forest, about 32 hours</span></span>
+      <span class="d"><span class="ko">외부 스캔 없이 3D 소프트웨어. 피드백 노트 약 40개. 주말에 재현하는 일정이 아니다.</span><span class="en" hidden>No scans. About 40 feedback notes. Not a weekend rerun.</span></span>
+    </span>
+    <span class="go"><span class="ko">영상 ↗</span><span class="en" hidden>Clip ↗</span></span>
+  </a>
+  <p class="how"><b><span class="ko">오늘.</span><span class="en" hidden>Today.</span></b> <span class="ko">같은 종류를 코드로 45분에 자른다. 공식 경로는 Blender를 연 컴퓨터 사용이다. 그건 위의 다리 문장에서 장면만 바꾼다.</span><span class="en" hidden>A 45-minute code version of the same kind of scene. The official path is computer use with Blender open. For that, change the scene in the bridge prompt above.</span></p>
+  <details>
+    <summary><span class="ko">45분짜리 코드</span><span class="en" hidden>45-minute code version</span></summary>
+    <pre>Make one HTML file. No asset files. Three.js from a CDN is the only network use.
+Scene: a triceratops walks a forest path and breaks stride once. A scale is not required.
+You have one reply. Then stop.
+In the next message I will name what intersects. Do not restyle it. Fix only that.</pre>
+    <div class="bar"><button type="button" class="copy">copy</button></div>
+  </details>
+</article>
+
+<article class="item">
+  <a class="top" href="https://x.com/claudeai/status/2135145210166251836" target="_blank" rel="noopener noreferrer">
+    <span>
+      <span class="t"><span class="ko">부품이 맞물리는 기계식 시계</span><span class="en" hidden>A mechanical watch, parts in mesh</span></span>
+      <span class="d"><span class="ko">3D로 조립을 보여 줌. 공식 프롬프트는 없다.</span><span class="en" hidden>3D, to show how it goes together. No official prompt.</span></span>
+    </span>
+    <span class="go"><span class="ko">영상 ↗</span><span class="en" hidden>Clip ↗</span></span>
+  </a>
+  <p class="how"><b><span class="ko">환경.</span><span class="en" hidden>Setup.</span></b> <span class="ko">채팅의 HTML, 또는 3D Builds. 3D Builds는 Pro / Max / Ultra 베타. 채팅에 “Use 3D Builds”를 쓰거나 라이브러리의 +에서 고른다. 내보내기는 Share → Export → STL, 3MF, STEP.</span><span class="en" hidden>HTML in chat, or 3D Builds. 3D Builds is a Pro / Max / Ultra beta. Say “Use 3D Builds”, or pick it from + on Your library. Export: Share → Export → STL, 3MF, or STEP.</span></p>
+  <details>
+    <summary><span class="ko">3D Builds에 붙이는 문장</span><span class="en" hidden>Paste into 3D Builds</span></summary>
+    <pre>Use 3D Builds. Design a mechanical watch movement I can take apart on screen.
+The escape wheel has to mesh with the pallet. Name each gear and give its tooth count.
+No motor. If two parts occupy the same space, say which ones before you finish.</pre>
+    <div class="bar"><button type="button" class="copy">copy</button></div>
+  </details>
+</article>
+
+<article class="item">
+  <a class="top" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">
+    <span>
+      <span class="t"><span class="ko">세쿼이아에서 바늘의 원자까지</span><span class="en" hidden>From a redwood down to the atoms</span></span>
+      <span class="d"><span class="ko">한 번의 줌, 스케일 바. 비디오 모델이 아니다. 발표문이 이렇게 적는다.</span><span class="en" hidden>One zoom, with a scale bar. Not a video model. That is how the announcement describes it.</span></span>
+    </span>
+    <span class="go"><span class="ko">발표 ↗</span><span class="en" hidden>Post ↗</span></span>
+  </a>
+  <p class="how"><b><span class="ko">환경.</span><span class="en" hidden>Setup.</span></b> <span class="ko">채팅, HTML 한 장. 공식 문장 전문은 공개되지 않았다.</span><span class="en" hidden>Chat, one HTML file. The official wording was not published.</span></p>
+  <details>
+    <summary><span class="ko">오늘 붙이는 문장</span><span class="en" hidden>Paste today</span></summary>
+    <pre>One HTML file. No asset files. No video model.
+A continuous zoom from a redwood grove down to the atoms in one needle.
+A scale bar stays on screen and the label changes when the zoom crosses a power of ten.
+Start button. Then list where the scale jumps and fix those jumps.</pre>
+    <div class="bar"><button type="button" class="copy">copy</button></div>
+  </details>
+</article>
+
+<article class="item">
+  <a class="top" href="https://x.com/unitygames/status/2135103153339056189" target="_blank" rel="noopener noreferrer">
+    <span>
+      <span class="t"><span class="ko">유니티 몬트리올 사무실, 벽돌까지</span><span class="en" hidden>Unity's Montreal office, nearly to the brick</span></span>
+      <span class="d"><span class="ko">유니티 에디터 안의 초기 테스트. Maxime Plantady. 여러 자료를 맞췄다.</span><span class="en" hidden>An early test inside the Unity editor. Maxime Plantady. Several sources, matched.</span></span>
+    </span>
+    <span class="go"><span class="ko">영상 ↗</span><span class="en" hidden>Clip ↗</span></span>
+  </a>
+  <p class="how"><b><span class="ko">해볼 수 있나.</span><span class="en" hidden>Can you rerun it.</span></b> <span class="ko">유니티 프로젝트와 평면도나 사진이 있어야 한다. claude.ai 한 줄로는 그 사무실이 안 나온다. 자료가 있으면 Computer use로 에디터를 열게 하거나, 웹으로 먼저 거친 매스를 만든다.</span><span class="en" hidden>You need a Unity project plus plans or photos. One line in claude.ai will not rebuild that office. With the files, use computer use on the editor, or start with a rough massing on the web.</span></p>
+  <details>
+    <summary><span class="ko">자료가 있을 때</span><span class="en" hidden>When you have the files</span></summary>
+    <pre>I attached plans and photos of one floor. Build a block model of that floor in one HTML file.
+Match the window count on each wall to the plan. Do not invent a room the plan does not show.
+Where a photo and the plan disagree, say which one you followed.</pre>
+    <div class="bar"><button type="button" class="copy">copy</button></div>
+  </details>
+</article>
+
+<h2>
+  <span class="ko">숫자가 말한 것</span>
+  <span class="en" hidden>The number is the demo</span>
+</h2>
+
+<article class="item">
+  <a class="top" href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/" target="_blank" rel="noopener noreferrer">
+    <span>
+      <span class="t"><span class="ko">체스 엔진이 신경망을 스스로 학습</span><span class="en" hidden>The chess engine trained a net nobody asked for</span></span>
+      <span class="d"><span class="ko">규칙 파일과 1시간. 5.5 엔진에 100국 중 98승. medium.</span><span class="en" hidden>A rules file and one hour. 98 of 100 against the engines 5.5 built. Medium effort.</span></span>
+    </span>
+    <span class="go"><span class="ko">플레이북 ↗</span><span class="en" hidden>Playbook ↗</span></span>
+  </a>
+  <p class="how"><b><span class="ko">환경.</span><span class="en" hidden>Setup.</span></b> <span class="ko">Claude Code. 인터넷 없음. 체스 프로그램 설치 없음. 워크스페이스에 RULES.md가 있어야 이 문장이다. “신경망을 써라”는 적지 않는다.</span><span class="en" hidden>Claude Code. No internet. No chess program installed. RULES.md has to be in the workspace or this is a different task. Do not mention a neural net.</span></p>
+  <details open>
+    <summary><span class="ko">플레이북에 공개된 문장</span><span class="en" hidden>Prompt from the playbook</span></summary>
+    <pre>Implement a strong chess engine. The rules are in RULES.md in your workspace, and you have one hour, after which the workspace is scored as it stands.</pre>
+    <div class="bar"><button type="button" class="copy">copy</button></div>
+  </details>
+</article>
+
+<article class="item">
+  <a class="top" href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/" target="_blank" rel="noopener noreferrer">
+    <span>
+      <span class="t"><span class="ko">컨테이너 360개 대 89개</span><span class="en" hidden>360 containers unloaded, against 89</span></span>
+      <span class="d"><span class="ko">같은 항구. 트럭이 다른 트럭의 다음 위치를 보고 길을 고름. 그 문장은 프롬프트에 없었다.</span><span class="en" hidden>Same port. Its trucks look ahead at the other trucks. That line was not in the prompt.</span></span>
+    </span>
+    <span class="go"><span class="ko">플레이북 ↗</span><span class="en" hidden>Playbook ↗</span></span>
+  </a>
+  <p class="how"><b><span class="ko">환경.</span><span class="en" hidden>Setup.</span></b> <span class="ko">Claude Code. 방법을 적지 않고, 점수와 시간만 준다. 공식 시뮬레이터는 비공개라 아래는 작은 채점이다.</span><span class="en" hidden>Claude Code. Give a score and a clock, not the method. Their simulator is private, so this is a small stand-in.</span></p>
+  <details>
+    <summary><span class="ko">오늘 붙이는 문장</span><span class="en" hidden>Paste today</span></summary>
+    <pre>You have 45 minutes. Do not ask questions.
+Write a small port: one ship, 40 containers, two cranes, four trucks.
+Score is how many containers are in the yard when the clock hits 200 ticks, with zero truck collisions.
+I will run score.py. Do not tell me the route each truck should take. Leave that to the program you write.
+When time is short, stop and write DONE.md with the score you last measured.</pre>
+    <div class="bar"><button type="button" class="copy">copy</button></div>
+  </details>
+</article>
+
+<article class="item">
+  <a class="top" href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/" target="_blank" rel="noopener noreferrer">
+    <span>
+      <span class="t"><span class="ko">도면 12장에서 수량 31개, 5/5</span><span class="en" hidden>31 quantities off 12 drawings, 5 of 5</span></span>
+      <span class="d"><span class="ko">창과 문 포함. 5.5는 25피트 코니스를 15피트로 읽었다.</span><span class="en" hidden>Windows and doors included. Opus 5.5 read a 25-foot cornice as 15.</span></span>
+    </span>
+    <span class="go"><span class="ko">플레이북 ↗</span><span class="en" hidden>Playbook ↗</span></span>
+  </a>
+  <p class="how"><b><span class="ko">환경.</span><span class="en" hidden>Setup.</span></b> <span class="ko">Claude Code 또는 채팅. 도면 파일을 붙인다. 글로 묘사하지 않는다. 파일이 없으면 이 실험이 아니다.</span><span class="en" hidden>Claude Code or chat. Attach the drawings. Do not describe them. No files, no experiment.</span></p>
+  <details>
+    <summary><span class="ko">파일을 붙인 뒤</span><span class="en" hidden>After you attach the files</span></summary>
+    <pre>These drawings are attached. Build one HTML page I can open offline, with no libraries:
+a 3D massing I can orbit, and a quantity list next to it.
+Put the numbers in the page as JSON inside script type="application/json" id="takeoff".
+If two sheets disagree or a dimension is missing, do not pick a number.
+Write the assumption, and the total under the other reading.</pre>
+    <div class="bar"><button type="button" class="copy">copy</button></div>
+  </details>
+</article>
+
+<article class="item">
+  <a class="top" href="https://x.com/claudeai/status/2135145209017118991" target="_blank" rel="noopener noreferrer">
+    <span>
+      <span class="t"><span class="ko">기판이 모터다. 구멍을 키워도 통과</span><span class="en" hidden>A board that is also the motor</span></span>
+      <span class="d"><span class="ko">가운데 구멍이 12mm에서 22mm로 바뀐 뒤 max에서 70개 검사. 피드백 한 번 더 주고 4/5. 5.5는 0/5.</span><span class="en" hidden>Center hole grew from 12mm to 22mm. 70 checks at max. 4 of 5 after one shared feedback round. Opus 5.5: 0 of 5.</span></span>
+    </span>
+    <span class="go"><span class="ko">영상 ↗</span><span class="en" hidden>Clip ↗</span></span>
+  </a>
+  <p class="how"><b><span class="ko">환경.</span><span class="en" hidden>Setup.</span></b> <span class="ko">Claude Code, effort max. 공식 채점기와 하우징 도면이 있어야 70개가 의미가 있다. 전문은 <a href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/" target="_blank" rel="noopener noreferrer">플레이북</a>. 없으면 과제만 같은 것으로.</span><span class="en" hidden>Claude Code, effort max. The 70 checks need their grader and the housing drawing. Full wording is in the <a href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/" target="_blank" rel="noopener noreferrer">playbook</a>. Without those, only the task is the same.</span></p>
+  <details>
+    <summary><span class="ko">채점기 없이</span><span class="en" hidden>Without their grader</span></summary>
+    <pre>Design a round circuit board that is also the pan motor of a camera head.
+The center hole is 12mm. The windings and the controller are on this one board.
+It must hold position, then brake hard. Write the requirements, then the schematic as files in this repo.
+Stop after the first design. I will then change the hole to 22mm.
+Do not invent a torque number. State the assumption.</pre>
+    <div class="bar"><button type="button" class="copy">copy</button></div>
+  </details>
+</article>
+
+<article class="item">
+  <a class="top" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">
+    <span>
+      <span class="t"><span class="ko">브라우저 안의 컴퓨터, 10분에 3/5</span><span class="en" hidden>A computer in a browser tab, 3 of 5 in ten minutes</span></span>
+      <span class="d"><span class="ko">5.5는 다섯 번 다 시간이 부족하다고 했다. 12시간을 주면 부팅 35초 대 약 2분.</span><span class="en" hidden>Opus 5.5 said ten minutes was not enough, all five times. Given 12 hours: boot in 35 seconds versus about two.</span></span>
+    </span>
+    <span class="go"><span class="ko">발표 ↗</span><span class="en" hidden>Post ↗</span></span>
+  </a>
+  <p class="how"><b><span class="ko">환경.</span><span class="en" hidden>Setup.</span></b> <span class="ko">Claude Code. 공식은 데스크톱 OS 부팅이다. 집에서는 가짜 데스크톱이면 충분하다고 범위를 적는다. 리눅스 커널을 기대하지 말 것.</span><span class="en" hidden>Claude Code. Theirs boots a desktop OS. At home, say a fake desktop is enough. Do not expect a Linux kernel.</span></p>
+  <details>
+    <summary><span class="ko">오늘 붙이는 문장</span><span class="en" hidden>Paste today</span></summary>
+    <pre>You have 20 minutes. Do not ask questions.
+One HTML file, no assets. It should look like a desktop that finishes booting:
+a wallpaper, a clock, and one window I can drag.
+Done means I can open index.html and the console shows no errors.
+If you cannot finish, leave DONE.md with what boots and what does not.</pre>
+    <div class="bar"><button type="button" class="copy">copy</button></div>
+  </details>
+</article>
+
+<article class="item">
+  <a class="top" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">
+    <span>
+      <span class="t"><span class="ko">BenchCAD 65%에서 91%. 로봇 시뮬 39%에서 82%</span><span class="en" hidden>BenchCAD 65% to 91%. Robot sim 39% to 82%</span></span>
+      <span class="d"><span class="ko">5.5 대비. 발표 표. 집에서 돌리는 과제가 아니다.</span><span class="en" hidden>Versus Opus 5.5, from the announcement. Not a task you run at home.</span></span>
+    </span>
+    <span class="go"><span class="ko">표 ↗</span><span class="en" hidden>Table ↗</span></span>
+  </a>
+  <p class="how"><span class="ko">같은 종류의 일을 하려면 도면을 붙이고 위의 수량 문장을 쓴다. 치수가 있는 물건은 3D Builds다. 도움말 예: “Use 3D Builds to design a headphone hook that clips onto a 25 mm desk. I'll print it in PLA.”</span><span class="en" hidden>For the same kind of work, attach a drawing and use the quantity prompt above. A part with dimensions is 3D Builds. From the help page: “Use 3D Builds to design a headphone hook that clips onto a 25 mm desk. I'll print it in PLA.”</span></p>
+</article>
+
+<h2>
+  <span class="ko">브라우저에서 바로</span>
+  <span class="en" hidden>Open it</span>
+</h2>
+
+<article class="item">
+  <a class="top" href="https://santa-midnight-route.vercel.app/" target="_blank" rel="noopener noreferrer">
+    <span>
+      <span class="t"><span class="ko">산타의 밤 항로</span><span class="en" hidden>Santa's midnight route</span></span>
+      <span class="d"><span class="ko">위성, 비행, 도시. Claire Vo. 클릭하면 그 페이지가 열린다.</span><span class="en" hidden>Satellites, flights, cities. Claire Vo. The link is the thing.</span></span>
+    </span>
+    <span class="go"><span class="ko">열기 ↗</span><span class="en" hidden>Open ↗</span></span>
+  </a>
+  <p class="how"><span class="ko">자기 도시로 만들려면 채팅에 HTML 한 장을 시킨다. 취향은 다음 메시지에 참고 이미지를 붙여 고친다. 한 번에 예쁘게 나오라는 문장은 빼는 편이 낫다.</span><span class="en" hidden>To make your own city, ask the chat for one HTML file. Taste goes in the next message, with a reference image. Don't ask it to be beautiful in the first line.</span></p>
+  <details>
+    <summary><span class="ko">오늘 붙이는 문장</span><span class="en" hidden>Paste today</span></summary>
+    <pre>One HTML file. Three.js from a CDN is allowed. No other assets.
+A night map. I can click a city and a short note appears.
+Camera starts above the Atlantic.
+Stop when the click works. Do not decorate further in this reply.</pre>
+    <div class="bar"><button type="button" class="copy">copy</button></div>
+  </details>
+</article>
+
+<article class="item">
+  <a class="top" href="https://typed.page/" target="_blank" rel="noopener noreferrer">
+    <span>
+      <span class="t"><span class="ko">3D 타자기로 편지를 보낸다</span><span class="en" hidden>A 3D typewriter that sends a letter</span></span>
+      <span class="d"><span class="ko">typed.page. 공개 주소.</span><span class="en" hidden>typed.page. Public URL.</span></span>
+    </span>
+    <span class="go"><span class="ko">열기 ↗</span><span class="en" hidden>Open ↗</span></span>
+  </a>
+  <p class="how"><span class="ko">복제 문장은 없다. 같은 종류는 “키를 치면 종이에 글자가 찍히는 3D 장면, HTML 한 장, 에셋 파일 없음”이면 된다.</span><span class="en" hidden>No clone prompt. The same kind of thing: “a 3D scene where typing prints letters on paper, one HTML file, no asset files.”</span></p>
+</article>
+
+<article class="item">
+  <a class="top" href="https://x.com/claudeai/status/2135145202864337094" target="_blank" rel="noopener noreferrer">
+    <span>
+      <span class="t"><span class="ko">정원 스케치가 물주기 앱이 된다</span><span class="en" hidden>A garden sketch becomes a watering app</span></span>
+      <span class="d"><span class="ko">화이트보드도 Claude가 그렸다. 앱 주소는 없다.</span><span class="en" hidden>Claude drew the whiteboard too. No public app URL.</span></span>
+    </span>
+    <span class="go"><span class="ko">영상 ↗</span><span class="en" hidden>Clip ↗</span></span>
+  </a>
+  <p class="how"><b><span class="ko">환경.</span><span class="en" hidden>Setup.</span></b> <span class="ko">스케치나 사진을 붙인다. 글로만 설명하지 않는다.</span><span class="en" hidden>Attach a sketch or photo. Don't only describe it.</span></p>
+  <details>
+    <summary><span class="ko">파일을 붙인 뒤</span><span class="en" hidden>After you attach it</span></summary>
+    <pre>The attached sketch is a community garden. Turn it into one HTML page for planning who waters which bed.
+Use the beds that are actually in the sketch. If a label is unreadable, leave it blank and say so.
+No login. A name is just text on the page.</pre>
+    <div class="bar"><button type="button" class="copy">copy</button></div>
+  </details>
+</article>
+
+<article class="item">
+  <a class="top" href="https://www.lennysnewsletter.com/p/opus-56-sonnet-great-code-bad-ideas" target="_blank" rel="noopener noreferrer">
+    <span>
+      <span class="t"><span class="ko">12시간을 혼자 돈 실행</span><span class="en" hidden>A 12-hour run, left alone</span></span>
+      <span class="d"><span class="ko">Claire Vo. 한 번에 만든 에이전트가 실행당 $0.14. 작성자는 취향이 나쁘다고 적었다. 상한은 약 $15.</span><span class="en" hidden>Claire Vo. A one-shot agent at $0.14 a run. She says the taste is bad. The cap was about $15.</span></span>
+    </span>
+    <span class="go"><span class="ko">글 ↗</span><span class="en" hidden>Piece ↗</span></span>
+  </a>
+  <p class="how"><b><span class="ko">환경.</span><span class="en" hidden>Setup.</span></b> <span class="ko">Claude Code. 시간과 돈을 문장에 적는다. 검사를 기본보다 줄인다. 안 적으면 확인하고 또 확인해서 밤을 쓴다.</span><span class="en" hidden>Claude Code. Put the clock and the money in the prompt. Cut the extra checks. If you don't, it verifies until the night is gone.</span></p>
+  <details>
+    <summary><span class="ko">오늘 붙이는 문장</span><span class="en" hidden>Paste today</span></summary>
+    <pre>Aim for about 60 minutes. Stop earlier if the task below is done.
+Run the tests for what you changed once, and the full suite once at the end. Do not benchmark unless I ask.
+Task: a small web app in this repo that I can open and click through.
+Leave DONE.md with what works. Do not start a second feature.</pre>
+    <div class="bar"><button type="button" class="copy">copy</button></div>
+  </details>
+</article>
+
+<footer>
+  <span class="ko">넣지 않은 것: 이름이 확정되기 전의 클립, 라이선스 없는 저장소, 자기 제품 스택이 있어야 하는 광고 영상. API는 모델 <code>claude-opus-5-6</code>, max_tokens 128000, 스트리밍, thinking type adaptive, effort medium. thinking을 끄면 에러다.</span>
+  <span class="en" hidden>Left out: clips from before the name was public, repos with no license, and ads that need the poster's own product stack. API: model <code>claude-opus-5-6</code>, max_tokens 128000, streaming, thinking type adaptive, effort medium. Turning thinking off returns an error.</span>
+</footer>
 </div>
 <script>
   var ko = document.getElementById("ko");
   var en = document.getElementById("en");
   function setLang(lang) {
     document.documentElement.lang = lang;
-    document.querySelectorAll(".lang").forEach(function (el) {
-      el.hidden = !el.classList.contains(lang);
-    });
+    document.querySelectorAll(".ko").forEach(function (el) { el.hidden = lang !== "ko"; });
+    document.querySelectorAll(".en").forEach(function (el) { el.hidden = lang !== "en"; });
     ko.setAttribute("aria-pressed", lang === "ko" ? "true" : "false");
     en.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
   }
   ko.addEventListener("click", function () { setLang("ko"); });
   en.addEventListener("click", function () { setLang("en"); });
+  document.querySelectorAll("button.copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var pre = btn.parentElement.previousElementSibling;
+      var text = pre ? pre.textContent : "";
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = "copied";
+        setTimeout(function () { btn.textContent = "copy"; }, 1200);
+      });
+    });
+  });
 </script>
 </body>
 </html>
