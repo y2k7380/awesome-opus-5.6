@@ -6,7 +6,11 @@ Source videos, articles, and code are not mirrored. What is kept in this repo, a
 
 Setup, tool surface, and pasteable prompts: [PLAYBOOK.md](PLAYBOOK.md) (Korean), [PLAYBOOK.en.md](PLAYBOOK.en.md).
 
-The short list opens each original in a **new tab**: <https://cdn.jsdelivr.net/gh/y2k7380/awesome-opus-5.6@main/docs/index.html>. A GitHub README cannot force that.
+The short list. Each title opens the original in a new tab.
+
+https://htmlpreview.github.io/?https://github.com/y2k7380/awesome-opus-5.6/blob/main/docs/index.html
+
+The previous URL was served as plain text, so the browser would not open it as a page. GitHub Pages cannot be turned on with this token.
 
 A launch-day survey of **Claude Opus 5.6** (Anthropic, 21 December 2026): official demos, customer write-ups, independent evals, and what people actually shipped in the first 24 hours.
 
