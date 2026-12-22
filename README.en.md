@@ -1,14 +1,12 @@
 # Awesome Opus 5.6
 
-[한국어](README.md)
+[Live list](https://y2k7380.github.io/awesome-opus-5.6/) · [한국어](README.md)
 
-Source videos, articles, and code are not mirrored. What is kept in this repo, and what stays a link, is in [CATALOG.md](CATALOG.md).
+Claude Opus 5.6 demos you can try: computer use, 3D written as code, chess, drawings, and the prompt to paste for each. Launch day, 21 December 2026.
 
-Setup, tool surface, and pasteable prompts: [PLAYBOOK.md](PLAYBOOK.md) (Korean), [PLAYBOOK.en.md](PLAYBOOK.en.md).
+**[y2k7380.github.io/awesome-opus-5.6](https://y2k7380.github.io/awesome-opus-5.6/)**
 
-The short list. Each title opens the original in a new tab.
-
-https://y2k7380.github.io/awesome-opus-5.6/
+Each title opens the original in a new tab. The page says where it ran and what to paste. Source videos and code are not mirrored. Rules: [CATALOG.md](CATALOG.md). Longer steps: [PLAYBOOK.en.md](PLAYBOOK.en.md).
 
 A launch-day survey of **Claude Opus 5.6** (Anthropic, 21 December 2026): official demos, customer write-ups, independent evals, and what people actually shipped in the first 24 hours.
 

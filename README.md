@@ -1,14 +1,14 @@
 # Awesome Opus 5.6
 
-[English](README.en.md)
+[Live list](https://y2k7380.github.io/awesome-opus-5.6/) · [English](README.en.md)
 
-원문 영상·기사·코드는 받아 두지 않았습니다. 레포에 둔 것과 링크만 둔 것의 기준은 [CATALOG.md](CATALOG.md)에 있습니다.
+Claude Opus 5.6 demos you can try: computer use, 3D written as code, chess, drawings, and the prompt to paste for each. Launch day, 21 Dec 2026.
 
-바로 따라 하는 환경·도구·문장은 [PLAYBOOK.md](PLAYBOOK.md). 영어는 [PLAYBOOK.en.md](PLAYBOOK.en.md).
+**바로 쓰는 목록.** 제목을 누르면 원문이 새 탭에서 열리고, 항목마다 어디서 돌렸는지와 붙여 넣을 문장이 있습니다.
 
-놀라운 것만 고른 목록. 제목을 누르면 원문이 새 탭에서 열립니다.
+**[y2k7380.github.io/awesome-opus-5.6](https://y2k7380.github.io/awesome-opus-5.6/)**
 
-https://y2k7380.github.io/awesome-opus-5.6/
+원문 영상·기사·코드는 받아 두지 않았습니다. 기준은 [CATALOG.md](CATALOG.md). 긴 절차는 [PLAYBOOK.md](PLAYBOOK.md), 영어는 [PLAYBOOK.en.md](PLAYBOOK.en.md).
 
 2026년 12월 21일 Anthropic이 **Claude Opus 5.6**을 공개한 뒤 24시간 동안, 공식 발표·플레이북·고객사 글·기술 매체·X 영상 게시를 대조해 모은 활용 목록입니다.
 
