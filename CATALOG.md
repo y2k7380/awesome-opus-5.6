@@ -19,6 +19,7 @@
 | [README.en.md](README.en.md) | 같은 조사의 영어판 | 이 글은 CC0 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 항목을 넣는 형식 | 이 글은 CC0 |
 | [CATALOG.md](CATALOG.md) | 이 분류 | 이 글은 CC0 |
+| [PLAYBOOK.md](PLAYBOOK.md), [PLAYBOOK.en.md](PLAYBOOK.en.md) | 따라 하는 절차와 짧은 문장. 공식·작성자 문장은 출처를 적음 | 이 글은 CC0. 플레이북 전문의 복붙은 아님 |
 
 벤치마크 숫자와 고객사 결과의 짧은 서술은 README 안에 있다. 발표문·기사 본문은 없다.
 
@@ -92,7 +93,7 @@ Theo의 Rattle 컴파일러, Claire Vo의 Shopfloor, Web Reactiva 연금술 게�
 <a id="english"></a>
 ## English
 
-Nothing from the showcase is mirrored here. This repository keeps only text we wrote (CC0): the survey, this catalog, and the contributing notes. Facts and short descriptions stay in the README. Full articles, X videos, images, and code do not.
+Nothing from the showcase is mirrored here. This repository keeps only text we wrote (CC0): the survey, the how-to playbook, this catalog, and the contributing notes. Facts and short descriptions stay in the README. Full articles, X videos, images, and code do not.
 
 A public GitHub repo, or a README that says “download and play,” is not a license to republish. Squid of the Skies has no `LICENSE` file. Simon Willison’s SFO page is not part of the Apache-2.0 `simonw/tools` repo. No demo in the survey had a license file that would let us vendor it.
 
