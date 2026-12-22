@@ -2,6 +2,8 @@
 
 [한국어](README.md)
 
+Source videos, articles, and code are not mirrored. What is kept in this repo, and what stays a link, is in [CATALOG.md](CATALOG.md).
+
 A launch-day survey of **Claude Opus 5.6** (Anthropic, 21 December 2026): official demos, customer write-ups, independent evals, and what people actually shipped in the first 24 hours.
 
 The clips that blew up are not from a native video model. Almost all of them are **3D, simulation, and motion written as code**, or computer use with a mouse. Compiled **22 December 2026, 09:00 KST**. Community posts are creator claims. Benchmarks cite a source. November "stealth Opus 5.6" clips are excluded; archives are linked at the bottom.
