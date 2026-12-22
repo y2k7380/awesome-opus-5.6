@@ -39,7 +39,12 @@
     line-height: 1.5;
   }
   .wrap { max-width: 760px; margin: 0 auto; padding: 36px 20px 96px; }
-  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .brand { color: inherit; text-decoration: none; font-weight: 500; letter-spacing: -0.02em; }
+  .brand i { font-style: normal; color: var(--rust); }
+  .tools { display: flex; align-items: center; gap: 16px; }
+  a.repo { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rust); font-size: 14px; white-space: nowrap; }
+  a.repo:hover { color: var(--rust); }
   .switch { display: flex; gap: 8px; font-size: 13px; }
   .switch button {
     background: none; border: 0; padding: 0;
@@ -133,22 +138,28 @@
   }
   button.copy:hover { color: var(--ink); }
   footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+  footer p { margin: 0 0 10px; }
+  footer a.repo { font-size: 15px; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div class="switch">
-    <button type="button" id="ko" aria-pressed="true">한국어</button>
-    <button type="button" id="en" aria-pressed="false">English</button>
+  <a class="brand" href="https://github.com/y2k7380/awesome-opus-5.6">Opus <i>5.6</i></a>
+  <div class="tools">
+    <div class="switch">
+      <button type="button" id="ko" aria-pressed="true">한국어</button>
+      <button type="button" id="en" aria-pressed="false">English</button>
+    </div>
+    <a class="repo" href="https://github.com/y2k7380/awesome-opus-5.6"><span class="ko">GitHub 저장소</span><span class="en" hidden>GitHub repo</span></a>
   </div>
 </header>
 
-<p class="kicker">Awesome Opus 5.6</p>
+<p class="kicker">Claude Opus 5.6 · 2026-12-21</p>
 <h1>
-  <span class="ko">Claude가 해낸 일.<br>오늘 시키는 법.</span>
-  <span class="en" hidden>What Claude did.<br>How to ask for it today.</span>
+  <span class="ko">Opus 5.6이 해낸 일.<br>오늘 시키는 법.</span>
+  <span class="en" hidden>What Opus 5.6 did.<br>How to ask for it today.</span>
 </h1>
 <p class="lede">
   <span class="ko">2026년 12월 21일에 나온 Claude Opus 5.6이 실제로 만든 것만 모은 페이지입니다. 영상을 쌓아 둔 보관소가 아닙니다. 한 줄을 골라, 원본을 보고, 문장을 Claude에 붙이면 같은 종류의 일이 시작됩니다.</span>
@@ -184,7 +195,6 @@
   <a href="#code"><span class="ko">코드</span><span class="en" hidden>Code</span></a>
   <a href="#numbers"><span class="ko">숫자</span><span class="en" hidden>Numbers</span></a>
   <a href="#open"><span class="ko">바로 열기</span><span class="en" hidden>Open</span></a>
-  <a href="https://github.com/y2k7380/awesome-opus-5.6" target="_blank" rel="noopener noreferrer">GitHub</a>
 </p>
 
 <div class="caps" id="what">
@@ -616,6 +626,7 @@ Leave DONE.md with what works. Do not start a second feature.</pre>
 </article>
 
 <footer>
+  <p><a class="repo" href="https://github.com/y2k7380/awesome-opus-5.6"><span class="ko">GitHub 저장소에서 조사 전문 보기</span><span class="en" hidden>Full survey on GitHub</span></a></p>
   <span class="ko">넣지 않은 것: 이름이 확정되기 전의 클립, 라이선스 없는 저장소, 자기 제품 스택이 있어야 하는 광고 영상. API는 모델 <code>claude-opus-5-6</code>, max_tokens 128000, 스트리밍, thinking type adaptive, effort medium. thinking을 끄면 에러다.</span>
   <span class="en" hidden>Left out: clips from before the name was public, repos with no license, and ads that need the poster's own product stack. API: model <code>claude-opus-5-6</code>, max_tokens 128000, streaming, thinking type adaptive, effort medium. Turning thinking off returns an error.</span>
 </footer>
